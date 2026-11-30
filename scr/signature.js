@@ -33,9 +33,8 @@ function generateSecret(payload, secretKey){
  * @returns 
  */
 
-function NotTampered(payload, signature, secretKey){
-    return () => signature == generateSecret(payload, secretKey);
-}
+const NotTampered = (payload, signature, secretKey) => signature == generateSecret(payload, secretKey);
+
 
 
 /**

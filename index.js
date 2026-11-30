@@ -28,3 +28,8 @@ const verify = (Payload, key) =>{
     array = coder.DecodeInArrayForm(array);
     return signature.verify(array, key);
 }
+
+module.exports = {
+    sign,
+    verify,
+}

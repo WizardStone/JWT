@@ -1,5 +1,5 @@
 const crypto = require('node:crypto');
-
+const coder = require('./code.js')
 // JS doc key deifinitions for base64 etc.
 /**
  * @typedef {string} Base64
@@ -35,7 +35,12 @@ function generateSecret(payload, secretKey){
 
 const NotTampered = (payload, signature, secretKey) => signature == generateSecret(payload, secretKey);
 
-
+/**
+ * NOTE: the expiry uses 13 digit Unix times (number of milliseconds since epoch)
+ * @param {*} payload 
+ * @returns whether the token has expired - true if it hasn't expired, false if it has.
+ */
+const NotExprired = (payload) =>  coder.DotToArray(payload)[1] < Date.now();
 
 /**
  * Verifies whether the payload has been tampered with.

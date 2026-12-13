@@ -22,7 +22,7 @@ const sign = (JsonData, key, expiry) => {
 /**
  * Verification function to check the validity of a JWT
  * @param {string} data JWT the client inserts
- * @param {*} key The encryption key used to verify hashed JWT. (Same key as teh one used to sign them)
+ * @param {*} key The encryption key used to verify hashed JWT. (Same key as the one used to sign them)
  * @returns True if the JWT has not been tampered with, false if it has been modified.
  */
 

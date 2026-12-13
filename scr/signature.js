@@ -40,7 +40,7 @@ const NotTampered = (payload, signature, secretKey) => signature == generateSecr
  * @param {*} payload 
  * @returns whether the token has expired - true if it hasn't expired, false if it has.
  */
-const NotExprired = (payload) =>  coder.DotToArray(payload)[1] < Date.now();
+const NotExprired = (payload) =>  coder.DotToArray(payload)[1] < Date.now() || coder.DotToArray(payload)[1] == 0;
 
 /**
  * Verifies whether the payload has been tampered with.
@@ -51,8 +51,8 @@ const NotExprired = (payload) =>  coder.DotToArray(payload)[1] < Date.now();
  */
 
 function verify(array, secretKey){
-    const payload = array[0];
+    const payload = coder.decode(array[0]);
     const signature = array[1];
-    return NotTampered(payload, signature, secretKey);
+    return NotTampered(payload, signature, secretKey) && NotExprired(payload);
 }
 module.exports = {generateSecret, verify}

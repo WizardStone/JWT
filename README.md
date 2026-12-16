@@ -5,7 +5,7 @@ A simple js algorithm for using JWT
 
 To import the functions using CommonJS:
 ``` javascript
-JWT = require(@wizardstone/jwt);
+JWT = require("@wizardstone/jwt");
 let user = {
     name: "Test"
 }
